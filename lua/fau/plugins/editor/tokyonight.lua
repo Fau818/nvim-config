@@ -212,6 +212,10 @@ return {
       highlights["MiniSnippetsFinal"]          = { sp = fvim.colors.cobalt, underline = true }
 
 
+      -- ─── Mini Statuscolumn ────────────────────────────────
+      highlights["MiniStatuscolumnDim"] = { link = "LineNr" }
+
+
       -- ─── Nvim-tree ────────────────────────────────────────
       highlights["NvimTreeWinSeparator"] = { link = "WinSeparator" }
       highlights["NvimTreeSpecialFile"] = { fg = colors.purple, italic = true, bold = true }
