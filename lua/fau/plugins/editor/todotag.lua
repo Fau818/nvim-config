@@ -48,9 +48,11 @@ return {
   },
 
   config = function(_, opts)
-    vim.api.nvim_set_hl(0, "TodoTag", { fg = fvim.colors.dark_green, bold = true, italic = true, default = true })
-    vim.api.nvim_set_hl(0, "InfoTag", { fg = fvim.colors.cyan_blue, bold = true, italic = true, default = true })
-    vim.api.nvim_set_hl(0, "FixTag",  { fg = fvim.colors.red1, bold = true, italic = true, default = true })
+    fvim.utils.default_hl("todotag", {
+      TodoTag = { fg = fvim.colors.dark_green, bold = true, italic = true },
+      InfoTag = { fg = fvim.colors.cyan_blue,  bold = true, italic = true },
+      FixTag  = { fg = fvim.colors.red1,       bold = true, italic = true },
+    })
 
     require("todotag").setup(opts)
   end,

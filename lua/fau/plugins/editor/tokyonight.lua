@@ -47,8 +47,10 @@ return {
       colors.bg_dark = fvim.colors.bg
     end,
 
-    ---You can override specific highlights to use other groups or a hex color
-    ---function will be called with a Highlights and ColorScheme table
+    ---You can override specific highlights to use other groups or a hex color. The function will be called with a Highlights and ColorScheme table.
+    ---Here go groups something else defines (Neovim, a syntax, this theme or a plugin), and groups `config/` names but
+    ---leaves to the theme (`ErrorLine`). Other groups this config names live with their code (`fvim.utils.default_hl`),
+    ---and colors set through a plugin's own options in its file.
     ---@param highlights tokyonight.Highlights
     ---@param colors ColorScheme
     on_highlights = function(highlights, colors)
@@ -75,6 +77,8 @@ return {
       highlights["LineNrBelow"] = { fg = fvim.colors.dark_gray }
       highlights["LineNrAbove"] = { fg = fvim.colors.dark_gray }
 
+      highlights["LspInlayHint"] = { fg = colors.dark3 }
+
 
       -- ─── Diff ─────────────────────────────────────────────
       highlights["DiffChange"]  = { bg = fvim.colors.diff.change }
@@ -89,12 +93,6 @@ return {
       -- ─── Statusline (make it transparent) ─────────────────
       highlights["StatusLine"]   = { fg = colors.fg_dark }
       highlights["StatusLineNC"] = { fg = colors.fg_gutter }
-
-
-      -- ─── TodoTag ──────────────────────────────────────────
-      highlights["TodoTag"] = { fg = fvim.colors.dark_green, bold = true, italic = true }
-      highlights["InfoTag"] = { fg = colors.blue2, bold = true, italic = true }
-      highlights["FixTag"]  = { fg = colors.red1, bold = true, italic = true }
 
 
       -- ═══════════════════════ Syntax ═══════════════════════
@@ -163,10 +161,6 @@ return {
       highlights["BufferLineIndicatorSelected"] = { bg = fvim.colors.bufferline.selected_bg, fg = fvim.colors.bufferline.selected_bg, bold = true }
 
 
-      -- ─── ChatGPT ──────────────────────────────────────────
-      -- highlights["ChatGPTQuestion"] = { fg = "#b4befe", bold = true }
-
-
       -- ─── Copilot ──────────────────────────────────────────
       highlights["CopilotSuggestion"] = { fg = colors.comment }
       highlights["CopilotAnnotation"] = { link = "CopilotSuggestion" }
@@ -186,11 +180,6 @@ return {
       -- ─── Lazy ─────────────────────────────────────────────
       highlights["LazyReasonKeys"] = { fg = colors.magenta }
       highlights["LazyReasonCmd"]  = { fg = colors.blue5, nocombine = true }
-
-
-      -- ─── Lspconfig ────────────────────────────────────────
-      highlights["LspInfoBorder"] = { fg = fvim.colors.cobalt }
-      highlights["LspInlayHint"]  = { fg = colors.dark3 }
 
 
       -- ─── Mini Library ─────────────────────────────────────
@@ -245,14 +234,6 @@ return {
       highlights["SnacksPickerBoxTitle"]     = { link = "FloatTitle" }
 
       highlights["SnacksPickerToggle"] = { fg = fvim.colors.bg, bg = fvim.colors.lemon, bold = true }
-
-
-      -- ─── Telescope ────────────────────────────────────────
-      highlights["TelescopeBorder"]         = { fg = fvim.colors.cobalt }
-      highlights["TelescopePromptTitle"]    = { fg = fvim.colors.cobalt }
-      highlights["TelescopePromptPrefix"]   = { fg = fvim.colors.purple_blue }
-      highlights["TelescopePromptBorder"]   = { fg = fvim.colors.cobalt }
-      highlights["TelescopeSelectionCaret"] = { fg = fvim.colors.cobalt, bg = fvim.colors.visual }
     end,
   },
 

@@ -133,11 +133,7 @@ local function draw(buf, row, range)
 end
 
 
--- NOTE: A colorscheme wipes every highlight, and it loads after this module.
-vim.api.nvim_create_autocmd("ColorScheme", {
-  group = vim.api.nvim_create_augroup("fau_visual_whitespace", { clear = true }),
-  callback = function() vim.api.nvim_set_hl(0, HL, { fg = fvim.colors.deep_gray, default = true }) end,
-})
+fvim.utils.default_hl("visual_whitespace", { [HL] = { fg = fvim.colors.deep_gray } })
 
 vim.api.nvim_set_decoration_provider(NS, {
   on_start = function() return MODES[vim.fn.mode()] ~= nil and vim.bo.buftype == "" end,

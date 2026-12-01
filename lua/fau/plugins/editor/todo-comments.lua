@@ -34,7 +34,7 @@ return {
       ASSERT = { icon = fvim.icons.todo.ASSERT, color = fvim.colors.orange_yellow },
     },
 
-    gui_style = { fg = "NONE", bg = "BOLD" },
+    gui_style = { fg = "italic,bold,nocombine", bg = "BOLD,nocombine" },  -- `nocombine`: the keyword's block shows its own style only, not the comment's italic too.
 
     merge_keywords = false,  -- The default keywords are defined manually.
     highlight = {
@@ -66,15 +66,4 @@ return {
       pattern = nil,  -- Use default.
     },
   },
-
-  config = function(_, opts)
-    require("todo-comments").setup(opts)
-
-    for _, name in ipairs(vim.fn.getcompletion("TodoBg", "highlight")) do
-      local hl = vim.api.nvim_get_hl(0, { name = name, link = false })  --[[@as vim.api.keyset.highlight]]
-      hl.bold = true
-      hl.nocombine = true
-      vim.api.nvim_set_hl(0, name, hl)
-    end
-  end,
 }

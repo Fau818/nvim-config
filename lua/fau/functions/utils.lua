@@ -151,6 +151,31 @@ end
 
 
 -- ┌──────────────────────────────────────────────────────────┐
+-- │                        Highlight                         │
+-- └──────────────────────────────────────────────────────────┘
+
+---Define highlight groups this config names itself, as defaults (`default = true`) a colorscheme can override: now, and
+---again after every colorscheme change, which clears them.
+---@param owner string Names the augroup, so reloading the caller replaces its autocmd instead of adding one.
+---@param groups table<string, vim.api.keyset.highlight>|fun(): table<string, vim.api.keyset.highlight> A function is called each time, for groups derived from the colorscheme's.
+function M.default_hl(owner, groups)
+  local function define()
+    local hls = type(groups) == "function" and groups() or groups  --[[@as table<string, vim.api.keyset.highlight>]]
+    for name, hl in pairs(hls) do
+      vim.api.nvim_set_hl(0, name, vim.tbl_extend("force", hl, { default = true }))
+    end
+  end
+
+  define()
+  vim.api.nvim_create_autocmd("ColorScheme", {
+    group = vim.api.nvim_create_augroup("fau_default_hl_" .. owner, { clear = true }),
+    desc = "Define the default highlights again.",
+    callback = define,
+  })
+end
+
+
+-- ┌──────────────────────────────────────────────────────────┐
 -- │                         Backdrop                         │
 -- └──────────────────────────────────────────────────────────┘
 

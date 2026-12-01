@@ -34,7 +34,7 @@ return {
 
   minimal = { wo = { foldenable = false } },
 
-  float = { backdrop = { bg = "#151518", transparent = true, blend = 60 } },
+  float = { backdrop = { bg = fvim.colors.bg, transparent = true, blend = 60 } },
 
   split = {},
 }

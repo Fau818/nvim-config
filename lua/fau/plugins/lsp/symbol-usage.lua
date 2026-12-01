@@ -78,14 +78,17 @@ return {
 
     -- ════════════════════ Bubbles Style ═════════════════════
 
-    -- NOTE: The highlight groups should be defined in `config` instead of `init` since colorscheme may change highlights.
     -- REF: https://github.com/Wansmer/symbol-usage.nvim?tab=readme-ov-file#bubbles
-    local function h(name) return vim.api.nvim_get_hl(0, { name = name }) end
-    -- hl-groups can have any name
-    vim.api.nvim_set_hl(0, "SymbolUsageRounding", { fg = h("CursorLine").bg,                          italic = true, bold = true })
-    vim.api.nvim_set_hl(0, "SymbolUsageContent",  { fg = h("Comment").fg,    bg = h("CursorLine").bg, italic = true, bold = true })
-    vim.api.nvim_set_hl(0, "SymbolUsageRef",      { fg = h("Function").fg,   bg = h("CursorLine").bg, italic = true, bold = true })
-    vim.api.nvim_set_hl(0, "SymbolUsageDef",      { fg = h("Type").fg,       bg = h("CursorLine").bg, italic = true, bold = true })
-    vim.api.nvim_set_hl(0, "SymbolUsageImpl",     { fg = h("@keyword").fg,   bg = h("CursorLine").bg, italic = true, bold = true })
+    -- NOTE: A function, since the colors come from the colorscheme's groups: it runs again after every colorscheme change.
+    fvim.utils.default_hl("symbol_usage", function()
+      local function h(name) return vim.api.nvim_get_hl(0, { name = name, link = false }) end  -- `link = false`: a linked group's own colors.
+      return {
+        SymbolUsageRounding = { fg = h("CursorLine").bg,                          italic = true, bold = true },
+        SymbolUsageContent  = { fg = h("Comment").fg,    bg = h("CursorLine").bg, italic = true, bold = true },
+        SymbolUsageRef      = { fg = h("Function").fg,   bg = h("CursorLine").bg, italic = true, bold = true },
+        SymbolUsageDef      = { fg = h("Type").fg,       bg = h("CursorLine").bg, italic = true, bold = true },
+        SymbolUsageImpl     = { fg = h("@keyword").fg,   bg = h("CursorLine").bg, italic = true, bold = true },
+      }
+    end)
   end,
 }
