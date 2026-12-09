@@ -29,7 +29,7 @@ return {
 
   ---@type Flash.Config
   opts = {
-    labels = "asfghjklqwetuiopzbnm",
+    labels = "sadfjklweruioghcvmxtybnqpz",
     search = {
       -- Excluded filetypes and custom window filters
       ---@type (string|fun(win:Flash.State.Window))[]
@@ -37,7 +37,7 @@ return {
     },
 
     jump = { autojump = false },
-    label = nil,  --- Use default.
+    label = { uppercase = false },
     highlight = nil,  -- Use default.
 
     -- action to perform when picking a label.
@@ -69,7 +69,7 @@ return {
         -- dynamic configuration for ftFT motions
         jump_labels = true,  -- show jump labels
         multi_line = true,   -- set to `false` to use the current line only
-        label = { exclude = "hjkliardcs" },
+        label = { exclude = "hjkliardcsyxv" },  -- exclude labels that conflict with default motions
         -- keys = { "f", "F", "t", "T", ";", "," },
         keys = { "f", "F", "t", "T" },  -- Conflict with dashboard.
         remote_op = { restore = true, motion = nil },
