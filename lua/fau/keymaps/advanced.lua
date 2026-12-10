@@ -40,6 +40,15 @@ keymap("n", "<A-q>", fvim.utils.buf_remove,       opts("Buffer: Close Current Bu
 keymap("n", "<C-f>", fvim.utils.reveal_in_system, opts("Buffer: Reveal in System"))
 
 
+-- ══════════════════════════ Window ══════════════════════════
+
+-- basic's, going on from Neovim's edge to kitty's next pane.
+keymap({ "n", "t" }, "<C-h>", function() fvim.kitty.navigate("h") end, opts("Window: Focus Shift Left"))
+keymap({ "n", "t" }, "<C-j>", function() fvim.kitty.navigate("j") end, opts("Window: Focus Shift Down"))
+keymap({ "n", "t" }, "<C-k>", function() fvim.kitty.navigate("k") end, opts("Window: Focus Shift Up"))
+keymap({ "n", "t" }, "<C-l>", function() fvim.kitty.navigate("l") end, opts("Window: Focus Shift Right"))
+
+
 -- ══════════════════════════ Indent ══════════════════════════
 
 keymap("n", "<LEADER><LEADER>i", fvim.indent.toggle_indent_width, opts("Indent: Toggle Width"))
