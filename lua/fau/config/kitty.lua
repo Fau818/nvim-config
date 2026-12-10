@@ -10,17 +10,43 @@ end
 
 -- ═══════════════════════ Keymappings ════════════════════════
 
-local set_in_editor_var = "\x1b]1337;SetUserVar=in_editor=MQo\007"
-local unset_in_editor_var = "\x1b]1337;SetUserVar=in_editor\007"
-
-
-function M.activate_in_editor()
-  if M.in_kitty then send(set_in_editor_var) end
+---Set kitty's user variable `name` on this window, or clear it, for the `map --when-focus-on var:name` lines.
+---@param name string
+---@param on boolean
+local function set_var(name, on)
+  if M.in_kitty then send(("\x1b]1337;SetUserVar=%s%s\007"):format(name, on and "=MQo" or "")) end  -- MQo: 1, base64
 end
 
 
-function M.deactivate_in_editor()
-  if M.in_kitty then send(unset_in_editor_var) end
+---Mark this kitty window as Neovim's editor, or not, so kitty hands cmd+v to Neovim.
+---@param on boolean
+function M.claim_editor(on) set_var("in_editor", on) end
+
+
+---Mark this kitty window as running Neovim, or not, so kitty passes ctrl+h/j/k/l on to `M.navigate`.
+---@param on boolean
+function M.claim_navigation(on) set_var("nvim_nav", on) end
+
+
+-- ════════════════════ Window Navigation ═════════════════════
+
+local kitty_side = { h = "left", j = "down", k = "up", l = "right" }  -- the words kitty's `neighboring_window` takes
+
+
+---Focus the next window toward dir, and from Neovim's edge kitty's next pane (`map ctrl+h…` in `kitty.conf`).
+---@param dir "h"|"j"|"k"|"l"
+function M.navigate(dir)
+  local win = vim.api.nvim_get_current_win()
+  vim.cmd.wincmd(dir)
+  local stayed = vim.api.nvim_get_current_win() == win
+  if not (M.in_kitty and stayed and vim.api.nvim_win_get_config(win).relative == "") then return end  -- a float stays
+
+  -- NOTE: `no_response`, or the reply arrives as keystrokes; `rc_from_nvim.py` in kitty's config lets this through.
+  local request = vim.json.encode({
+    cmd = "action", version = { 0, 30, 0 }, no_response = true,
+    payload = { action = "neighboring_window " .. kitty_side[dir] },
+  })
+  send("\x1bP@kitty-cmd" .. request .. "\x1b\\")
 end
 
 
@@ -42,7 +68,7 @@ function M.open(path, opt)
 
   -- Claim an old version: kitty rejects anything newer than itself, and this side cannot see which kitty it is.
   -- `no_response`, or the reply arrives as keystrokes. `open_url` is kitty's own opener, so it stays platform correct.
-  -- IMPO: Needs `remote_control_password "" action` in `kitty.conf`.
+  -- IMPO: Needs `remote_control_password "" rc_from_nvim.py` in `kitty.conf`, which lets this through.
   local request = vim.json.encode({
     cmd = "action", version = { 0, 30, 0 }, no_response = true,
     payload = { action = "open_url " .. path },

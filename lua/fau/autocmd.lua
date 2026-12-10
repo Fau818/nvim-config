@@ -475,21 +475,27 @@ if fvim.kitty.in_kitty then
   -- SEE: https://sw.kovidgoyal.net/kitty/mapping/#conditional-mappings-depending-on-the-state-of-the-focused-window
   vim.api.nvim_create_autocmd({ "VimEnter", "VimResume" }, {
     group = fvim_augroup,
-    callback = fvim.kitty.activate_in_editor,
+    callback = function()
+      fvim.kitty.claim_editor(true)
+      fvim.kitty.claim_navigation(true)
+    end,
   })
 
   vim.api.nvim_create_autocmd({ "VimLeave", "VimSuspend" }, {
     group = fvim_augroup,
-    callback = fvim.kitty.deactivate_in_editor,
+    callback = function()
+      fvim.kitty.claim_editor(false)
+      fvim.kitty.claim_navigation(false)
+    end,
   })
 
   vim.api.nvim_create_autocmd("TermEnter", {
     group = fvim_augroup,
-    callback = function() fvim.kitty.deactivate_in_editor() end,
+    callback = function() fvim.kitty.claim_editor(false) end,
   })
 
   vim.api.nvim_create_autocmd("TermLeave", {
     group = fvim_augroup,
-    callback = function() fvim.kitty.activate_in_editor() end,
+    callback = function() fvim.kitty.claim_editor(true) end,
   })
 end
